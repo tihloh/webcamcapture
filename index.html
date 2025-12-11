@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Webcam Capture</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            background: #000;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            width: 100vw;
+            overflow: hidden;
+        }
+
+        video {
+            width: 100vw;
+            height: 100vh;
+            object-fit: contain; /* keep aspect ratio; best for TVs */
+            background: #000;
+        }
+    </style>
+</head>
+<body>
+    <video id="cam" autoplay playsinline></video>
+
+    <script>
+        async function startCam() {
+            try {
+                const stream = await navigator.mediaDevices.getUserMedia({
+                    video: { facingMode: "user" }, 
+                    audio: false
+                });
+                document.getElementById("cam").srcObject = stream;
+            } catch (err) {
+                alert("Camera error: " + err);
+            }
+        }
+
+        startCam();
+    </script>
+</body>
+</html>
